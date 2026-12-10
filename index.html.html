@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar-asyik-bahasa-sunda | Kelas 11 SMA/SMK</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sunda: {
+                            50: '#f2fbf5',
+                            100: '#e0f6e7',
+                            200: '#c3ecd0',
+                            500: '#22a055',
+                            600: '#168042',
+                            700: '#136636',
+                            800: '#12512d',
+                            900: '#104327',
+                        },
+                        emas: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sunda-200 selection:text-sunda-900 min-h-screen flex flex-col">
+
+    <!-- Notifikasi Toast (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navigasi Utama -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('beranda')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sunda-600 to-sunda-800 text-white flex items-center justify-center shadow-md">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">Belajar-asyik-bahasa-sunda</h1>
+                    <p class="text-[11px] font-medium text-sunda-700">Kurikulum Merdeka • Kelas 11 SMA/SMK</p>
+                </div>
+            </div>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-sunda-700 shadow-sm">
+                    Beranda
+                </button>
+                <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    Materi Lengkap
+                </button>
+                <button onclick="switchTab('contoh')" id="nav-contoh" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    Contoh & Pembahasan
+                </button>
+                <button onclick="switchTab('kuis')" id="nav-kuis" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+                    <span>Latihan Soal</span>
+                    <span class="bg-emas-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">32</span>
+                </button>
+            </nav>
+
+            <!-- Status Progres Singkat -->
+            <div class="hidden sm:flex items-center gap-2 bg-sunda-50 border border-sunda-200 px-3 py-1.5 rounded-xl">
+                <i data-lucide="award" class="w-4 h-4 text-sunda-600"></i>
+                <span class="text-xs font-semibold text-sunda-800" id="header-progress-text">Progres: 0%</span>
+            </div>
+        </div>
+
+        <!-- Navigasi Mobile (Bottom/Sub-header scrollable) -->
+        <div class="flex md:hidden overflow-x-auto border-t border-slate-100 bg-white px-2 py-1.5 gap-1 no-scrollbar">
+            <button onclick="switchTab('beranda')" id="m-nav-beranda" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-sunda-50 text-sunda-700">Beranda</button>
+            <button onclick="switchTab('materi')" id="m-nav-materi" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold text-slate-600">Materi</button>
+            <button onclick="switchTab('contoh')" id="m-nav-contoh" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold text-slate-600">Contoh Soal</button>
+            <button onclick="switchTab('kuis')" id="m-nav-kuis" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold text-slate-600">Ujian / Kuis</button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== TAB 1: BERANDA & DASHBOARD PROGRES ==================== -->
+        <section id="tab-beranda" class="tab-section space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sunda-800 via-sunda-700 to-emerald-900 text-white p-6 sm:p-10 shadow-xl">
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-sunda-100 border border-white/20">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emas-500"></i>
+                        Wilujeng Sumping, Siswa Kelas 11!
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Kuasai Basa & Sastra Sunda dengan Cara yang Asyik dan Mandiri
+                    </h2>
+                    <p class="text-sunda-100 text-sm sm:text-base leading-relaxed">
+                        Pelajari materi Biantara, Sisindiran, Panumbu Catur, Carita Pondok, hingga Warta secara terstruktur. Dilengkapi contoh pembahasan bertahap dan bank soal interaktif yang tersimpan otomatis di perangkatmu.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('materi')" class="px-5 py-3 rounded-xl bg-white text-sunda-800 font-bold text-sm hover:bg-sunda-50 transition-all shadow-md flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            Mulai Belajar Materi
+                        </button>
+                        <button onclick="switchTab('kuis')" class="px-5 py-3 rounded-xl bg-emas-500 text-slate-950 font-bold text-sm hover:bg-emas-600 hover:text-white transition-all shadow-md flex items-center gap-2">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            Uji Kemampuan (Kuis)
+                        </button>
+                    </div>
+                </div>
+                <!-- Dekorasi Geometris -->
+                <div class="hidden lg:block absolute -right-12 -bottom-12 w-72 h-72 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 w-48 h-48 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 flex-col items-center justify-center p-4 text-center">
+                    <span class="text-3xl font-display font-extrabold text-emas-500">6 Bab</span>
+                    <span class="text-xs text-sunda-100 mt-1">Materi Inti Kelas XI</span>
+                    <div class="w-full h-px bg-white/20 my-2.5"></div>
+                    <span class="text-2xl font-display font-extrabold text-white">32 Soal</span>
+                    <span class="text-xs text-sunda-100 mt-0.5">Bank Soal Teracak</span>
+                </div>
+            </div>
+
+            <!-- Statistik Progres Siswa (LocalStorage) -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-sunda-600"></i>
+                            Catatan Progres Belajarmu
+                        </h3>
+                        <p class="text-xs text-slate-500">Data tersimpan otomatis di peramban (browser) perangkat ini tanpa perlu login.</p>
+                    </div>
+                    <button onclick="confirmResetProgress()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-colors flex items-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        Reset Progres
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="text-xs font-medium text-slate-500">Materi Dibaca</span>
+                        <div class="mt-1 flex items-baseline justify-between">
+                            <span id="stat-materi-count" class="text-2xl font-display font-extrabold text-slate-900">0 / 6</span>
+                            <span id="stat-materi-pct" class="text-xs font-bold text-sunda-600 bg-sunda-100 px-2 py-0.5 rounded-full">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-1.5 rounded-full mt-3 overflow-hidden">
+                            <div id="stat-materi-bar" class="bg-sunda-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="text-xs font-medium text-slate-500">Nilai Kuis Tertinggi</span>
+                        <div class="mt-1 flex items-baseline justify-between">
+                            <span id="stat-best-score" class="text-2xl font-display font-extrabold text-sunda-700">-</span>
+                            <span class="text-xs font-medium text-slate-400">Skala 100</span>
+                        </div>
+                        <p id="stat-last-score" class="text-[11px] text-slate-500 mt-3">Belum ada riwayat kuis</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="text-xs font-medium text-slate-500">Total Sesi Latihan</span>
+                        <div class="mt-1 flex items-baseline justify-between">
+                            <span id="stat-quiz-attempts" class="text-2xl font-display font-extrabold text-slate-900">0</span>
+                            <span class="text-xs font-medium text-slate-400">Sesi Selesai</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-3">Terus berlatih agar makin mahir</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                        <span class="text-xs font-medium text-amber-800">Soal Perlu Diulang</span>
+                        <div class="mt-1 flex items-baseline justify-between">
+                            <span id="stat-wrong-count" class="text-2xl font-display font-extrabold text-amber-700">0</span>
+                            <span class="text-xs font-bold text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-full">Butir</span>
+                        </div>
+                        <button onclick="startWrongQuestionsQuiz()" id="btn-home-retry" disabled class="mt-2.5 w-full py-1.5 px-3 rounded-lg bg-amber-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold hover:bg-amber-700 transition-colors">
+                            Ulangi Soal Salah
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peta Belajar Kelas 11 -->
+            <div class="space-y-4">
+                <h3 class="font-display font-bold text-lg text-slate-900">Peta Topik Pembelajaran Kelas 11</h3>
+                <div id="home-topics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: MATERI LENGKAP ==================== -->
+        <section id="tab-materi" class="tab-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sunda-600">Modul Belajar Mandiri</span>
+                    <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Materi Basa Sunda Kelas 11</h2>
+                    <p class="text-sm text-slate-600 mt-1">Pilih bab di bawah ini, pelajari konsepnya, dan tandai selesai untuk mencatat progres belajarmu.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500">Status Selesai:</span>
+                    <span id="materi-badge-status" class="px-3 py-1 rounded-full text-xs font-bold bg-sunda-100 text-sunda-800">0 dari 6 Bab</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Sidebar Daftar Bab -->
+                <div class="lg:col-span-4 space-y-2" id="materi-sidebar">
+                    <!-- Daftar bab dirender JS -->
+                </div>
+
+                <!-- Area Baca Materi -->
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm" id="materi-content-area">
+                    <!-- Konten bab aktif dirender JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CONTOH SOAL & PEMBAHASAN BERTAHAP ==================== -->
+        <section id="tab-contoh" class="tab-section hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-emas-600">Panduan Analisis Soal</span>
+                <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Contoh Soal & Pembahasan Bertahap</h2>
+                <p class="text-sm text-slate-600 mt-1">Pelajari cara membedah soal Bahasa Sunda langkah demi langkah sebelum kamu mengerjakan evaluasi mandiri.</p>
+            </div>
+
+            <div id="contoh-soal-container" class="space-y-6">
+                <!-- Contoh soal dirender JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: KUIS / EVALUASI MANDIRI ==================== -->
+        <section id="tab-kuis" class="tab-section hidden space-y-6">
+            
+            <!-- Layar 1: Pengaturan Kuis -->
+            <div id="quiz-setup-screen" class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-sunda-100 text-sunda-700 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="file-check-2" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-slate-900">Evaluasi Mandiri Basa Sunda</h2>
+                    <p class="text-sm text-slate-600">Urutan soal dan pilihan jawaban akan diacak secara otomatis di setiap sesi latihan.</p>
+                </div>
+
+                <!-- Pilihan Jumlah Soal -->
+                <div class="space-y-3">
+                    <label class="block text-sm font-bold text-slate-800">1. Pilih Jumlah Soal Latihan:</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" onclick="selectQuizCount(10)" id="opt-count-10" class="count-opt-btn p-4 rounded-2xl border-2 border-sunda-600 bg-sunda-50 text-center transition-all">
+                            <span class="block text-2xl font-display font-extrabold text-sunda-800">10</span>
+                            <span class="text-xs font-medium text-sunda-700">Soal (Cepat)</span>
+                        </button>
+                        <button type="button" onclick="selectQuizCount(20)" id="opt-count-20" class="count-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-sunda-300 bg-white text-center transition-all">
+                            <span class="block text-2xl font-display font-extrabold text-slate-800">20</span>
+                            <span class="text-xs font-medium text-slate-500">Soal (Sedang)</span>
+                        </button>
+                        <button type="button" onclick="selectQuizCount(30)" id="opt-count-30" class="count-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-sunda-300 bg-white text-center transition-all">
+                            <span class="block text-2xl font-display font-extrabold text-slate-800">30</span>
+                            <span class="text-xs font-medium text-slate-500">Soal (Lengkap)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Topik Opsional -->
+                <div class="space-y-2">
+                    <label for="quiz-topic-filter" class="block text-sm font-bold text-slate-800">2. Cakupan Materi:</label>
+                    <select id="quiz-topic-filter" class="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sunda-500">
+                        <option value="ALL">Semua Bab Kelas 11 (Campuran 32 Bank Soal)</option>
+                        <option value="Biantara">Bab 1: Biantara (Pidato)</option>
+                        <option value="Sisindiran">Bab 2: Sisindiran</option>
+                        <option value="Panumbu Catur">Bab 3: Panumbu Catur (Moderator)</option>
+                        <option value="Carita Pondok">Bab 4: Carita Pondok (Carpon)</option>
+                        <option value="Warta">Bab 5: Warta (Berita)</option>
+                        <option value="Novel & Undak-usuk">Bab 6: Novel & Undak-usuk Basa</option>
+                    </select>
+                </div>
+
+                <!-- Tombol Mulai -->
+                <div class="pt-2 space-y-3">
+                    <button onclick="startNewQuiz()" class="w-full py-4 px-6 rounded-2xl bg-sunda-600 hover:bg-sunda-700 text-white font-bold text-base shadow-lg shadow-sunda-600/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-5 h-5"></i>
+                        Mulai Kerjakan Soal Sekarang
+                    </button>
+
+                    <!-- Opsi Ulangi Soal Salah jika ada -->
+                    <div id="setup-retry-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="text-xs text-amber-900">
+                            <span class="font-bold block">Kamu memiliki <span id="setup-wrong-num">0</span> soal yang pernah dijawab salah.</span>
+                            <span>Latih kembali soal tersebut untuk memperbaiki pemahamanmu.</span>
+                        </div>
+                        <button onclick="startWrongQuestionsQuiz()" class="w-full sm:w-auto whitespace-nowrap px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors">
+                            Ulangi Soal Salah
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layar 2: Pengerjaan Kuis Aktif -->
+            <div id="quiz-active-screen" class="hidden max-w-3xl mx-auto space-y-5">
+                <!-- Baris Atas Kuis: Progress & Mode -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+                        <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-lg bg-sunda-100 text-sunda-800">Mode Latihan</span>
+                        <span class="text-slate-600">Soal <span id="quiz-current-num" class="text-sunda-700">1</span> dari <span id="quiz-total-num">10</span></span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-sunda-600 h-full rounded-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu Soal -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="question-topic-tag" class="text-xs font-bold uppercase tracking-wider text-sunda-600 bg-sunda-50 px-3 py-1 rounded-full">Topik</span>
+                        <span id="question-answered-status" class="text-xs font-medium text-slate-400">Belum dijawab</span>
+                    </div>
+
+                    <!-- Teks Bacaan / Kutipan (Jika ada) -->
+                    <div id="question-passage-box" class="hidden p-4 rounded-2xl bg-slate-50 border-l-4 border-sunda-500 text-sm text-slate-700 italic leading-relaxed"></div>
+
+                    <!-- Pertanyaan -->
+                    <h3 id="question-text" class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                        Pertanyaan akan muncul di sini...
+                    </h3>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="options-container" class="space-y-3">
+                        <!-- Pilihan A, B, C, D dirender JS -->
+                    </div>
+                </div>
+
+                <!-- Navigasi Nomor Soal (Pills) -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 mb-2.5">Navigasi Nomor Soal:</p>
+                    <div id="question-pills" class="flex flex-wrap gap-1.5">
+                        <!-- Tombol nomor dirender JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Sebelumnya / Selanjutnya / Selesai -->
+                <div class="flex items-center justify-between gap-3 pt-2">
+                    <button onclick="prevQuestion()" id="btn-prev-q" class="px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        Sebelumnya
+                    </button>
+
+                    <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-3 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 flex items-center gap-2">
+                        Selanjutnya
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <button onclick="finishQuiz()" id="btn-finish-q" class="hidden px-6 py-3 rounded-xl bg-sunda-600 text-white font-bold text-sm hover:bg-sunda-700 shadow-md flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        Selesai & Koreksi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Layar 3: Hasil Evaluasi & Pembahasan Lengkap -->
+            <div id="quiz-result-screen" class="hidden max-w-4xl mx-auto space-y-6">
+                <!-- Kartu Skor Utama -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sunda-100 text-sunda-800 text-xs font-bold">Hasil Evaluasi Mandiri</span>
+                    <h2 id="result-predicate" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Alus Pisan!</h2>
+                    
+                    <div class="flex justify-center my-4">
+                        <div class="w-32 h-32 rounded-full border-8 border-sunda-500 flex flex-col items-center justify-center bg-sunda-50">
+                            <span class="text-xs font-bold text-sunda-700 uppercase">Nilai</span>
+                            <span id="result-score-value" class="text-4xl font-display font-extrabold text-slate-900">0</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                            <span class="block text-xs text-slate-500">Total Soal</span>
+                            <span id="result-total-q" class="text-lg font-bold text-slate-900">10</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                            <span class="block text-xs text-emerald-700">Benar</span>
+                            <span id="result-correct-q" class="text-lg font-bold text-emerald-700">0</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+                            <span class="block text-xs text-rose-700">Salah</span>
+                            <span id="result-wrong-q" class="text-lg font-bold text-rose-700">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Pasca Kuis -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                        <button onclick="resetQuizToSetup()" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                            Pilih Kuis Baru
+                        </button>
+                        <button onclick="retrySessionWrongQuestions()" id="btn-retry-session-wrong" class="hidden px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-md flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            Ulangi Soal yang Salah (<span id="session-wrong-count">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Lengkap Setiap Soal -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display text-xl font-bold text-slate-900">Pembahasan & Kunci Jawaban</h3>
+                        <span class="text-xs font-medium text-slate-500">Pelajari analisis tiap butir soal</span>
+                    </div>
+                    <div id="result-review-list" class="space-y-4">
+                        <!-- Daftar pembahasan dirender JS -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Modal Konfirmasi Reset Progres -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900">Reset Semua Progres?</h3>
+            <p class="text-sm text-slate-600">Semua catatan bab yang sudah dibaca, nilai tertinggi, dan daftar soal salah akan dihapus dari perangkat ini.</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+                <button onclick="executeResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 text-sm font-semibold text-white hover:bg-rose-700">Ya, Hapus Progres</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p class="font-semibold text-slate-700">Belajar-asyik-bahasa-sunda • Media Pembelajaran Mandiri Kelas 11</p>
+            <p>Ngariksa Basa, Ngarumat Budaya Sunda • Siap Offline & GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- ==================== DATABASE MATERI, CONTOH SOAL & BANK SOAL ==================== -->
+    <script>
+        // 1. DATA MATERI LENGKAP KELAS 11 (6 BAB)
+        const MATERI_DATA = [
+            {
+                id: 'bab-1',
+                bab: 'Bab 1',
+                title: 'Biantara (Pidato Basa Sunda)',
+                icon: 'mic-2',
+                summary: 'Memahami struktur, teknik penyampaian, dan tata krama berpidato di depan umum menggunakan bahasa Sunda yang santun.',
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-sunda-50 border border-sunda-200">
+                            <h4 class="font-bold text-sunda-900 mb-1">Naon ari Biantara téh?</h4>
+                            <p class="text-sm"><strong>Biantara</strong> (pidato) nyaéta nyarita di hareupeun balaréa (umum) kalawan ngandung maksud atawa tujuan nu tangtu, saperti nepikeun informasi, ngajak (persuasif), atawa pangbagéa dina hiji acara.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">1. Struktur Teks Biantara</h4>
+                            <ul class="space-y-2 text-sm list-disc pl-5">
+                                <li><strong>Bubuka (Pembuka):</strong> Ngawengku salam bubuka (<em>Assalamu'alaikum / Sampurasun</em>), mukadimah (muji ka Gusti Alloh jeung sholawat ka Nabi), sarta ngahaturkeun nuhun ka panata acara jeung hadirin.</li>
+                                <li><strong>Eusi (Isi):</strong> Inti jejer (téma) anu rék ditepikeun ka balaréa kalawan jéntré tur ngaguluyur.</li>
+                                <li><strong>Panutup (Penutup):</strong> Sanduk-sanduk ménta dihampura bisi aya basa nu kurang merenah, kacindekan (kesimpulan), du'a, sarta salam panutup.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">2. Métode Biantara</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="font-bold text-slate-900 block">a. Métode Impromtu (Dadakan)</span>
+                                    Biantara anu dilaksanakeun ngadadak tanpa persiapan naskah heula.
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="font-bold text-slate-900 block">b. Métode Naskah (Manuskrip)</span>
+                                    Biantara ku cara maca naskah anu geus disiapkeun ti anggalna (biasana acara resmi kenegaraan).
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="font-bold text-slate-900 block">c. Métode Talaran (Memoriter)</span>
+                                    Biantara ku cara ngapalkeun sakabéh eusi naskah saméméh tampil.
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="font-bold text-slate-900 block">d. Métode Ékstémporan</span>
+                                    Nyatetkeun gurat badag (poin-poin penting) wungkul, tuluy dimekarkeun sorangan nalika nyarita.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">3. Padika Biantara (T.A.M.A.N)</h4>
+                            <p class="text-sm">Sangkan biantara urang narik ati, perhatikeun unsur <strong>TAMAN</strong>: <em>Tatag</em> nyaritana (lancar/teu grogi), <em>Aktual</em> témana, <em>Munel</em> eusina (berbobot), <em>Alus</em> basana (merenah undak-usukna), jeung <em>Ngandung</em> wirahma (intonasi sora nu pas).</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'bab-2',
+                bab: 'Bab 2',
+                title: 'Sisindiran (Puisi Tradisional Sunda)',
+                icon: 'feather',
+                summary: 'Mengenal bentuk paparikan, rarakitan, dan wawangsalan beserta sifatnya (piwuruk, silihasih, sesebréd).',
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-sunda-50 border border-sunda-200">
+                            <h4 class="font-bold text-sunda-900 mb-1">Wangenan Sisindiran</h4>
+                            <p class="text-sm"><strong>Sisindiran</strong> asalna tina kecap <em>sindir</em>, nyaéta karya sastra wangun puisi (ugeran) anu eusina dibalibirkeun (teu togmol), diwangun ku <strong>cangkang</strong> (sampiran) jeung <strong>eusi</strong> (isi). Unggal padalisan (baris) umumna diwangun ku <strong>8 engang</strong> (suku kata).</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">1. Wangun (Bentuk) Sisindiran</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-slate-900">a. Paparikan:</strong> Asalna tina kecap <em>parik</em> (deukeut). Sora tungtung dina cangkang padeukeut jeung sora dina eusi (pola murwakanti a-b-a-b).<br>
+                                    <em class="text-sunda-700 block mt-1">Conto: Cau naon cau naon / Cau kulutuk di juru (cangkang) — Bau naon bau naon / Bau hitut nu di juru (eusi).</em>
+                                </li>
+                                <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-slate-900">b. Rarakitan:</strong> Asalna tina kecap <em>rakit</em> (papasangan). Kecap mimiti dina padalisan cangkang dibalikan deui (mindeng dipaké deui) dina padalisan eusi.<br>
+                                    <em class="text-sunda-700 block mt-1">Conto: <strong>Sing getol</strong> nginum jajamu / Nu guna nguatkeun urat — <strong>Sing getol</strong> néangan élmu / Nu guna dunya ahérat.</em>
+                                </li>
+                                <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-slate-900">c. Wawangsalan:</strong> Sisindiran anu diwangun ku 2 padalisan (sapada = 2 baris). Baris kahiji mangrupa cangkang (tatarucingan/teka-teki), baris kadua mangrupa eusi anu ngandung <em>wangsal</em> (jawaban nu murwakanti).<br>
+                                    <em class="text-sunda-700 block mt-1">Conto: Belut sisit saba darat (cangkang: oray), kapiraray siang wengi (wangsalna: oray -> kapiraray).</em>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">2. Sifat / Eusi Sisindiran</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                                    <span class="font-bold text-emerald-900 block">Piwuruk</span>
+                                    Eusina mangrupa naséhat atawa papatah kahadéan.
+                                </div>
+                                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                                    <span class="font-bold text-rose-900 block">Silihasih</span>
+                                    Eusina ngeunaan rasa kanyaah, cinta, atawa birahi.
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                                    <span class="font-bold text-amber-900 block">Sésébréd</span>
+                                    Eusina banyol, heureuy, atawa sindiran lucu.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'bab-3',
+                bab: 'Bab 3',
+                title: 'Panumbu Catur (Moderator)',
+                icon: 'users',
+                summary: 'Peran, tugas, dan ungkapan santun seorang moderator dalam memandu diskusi atau sawala berbahasa Sunda.',
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-sunda-50 border border-sunda-200">
+                            <h4 class="font-bold text-sunda-900 mb-1">Saha ari Panumbu Catur téh?</h4>
+                            <p class="text-sm"><strong>Panumbu catur</strong> (moderator) nyaéta jalma anu ngatur, mingpin, jeung ngarahkeun lumangsungna kagiatan sawala (diskusi), seminar, atawa rapat sangkan tartib, lancar, jeung luyu jeung waktu nu ditangtukeun.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">1. Pancén (Tugas) Utama Panumbu Catur</h4>
+                            <ul class="space-y-2 text-sm list-disc pl-5">
+                                <li>Muka acara sawala kalawan ngucapkeun salam jeung ngawanohkeun jejer (topik) sawala.</li>
+                                <li>Ngawanohkeun pangjejer (pemateri/narasumber) sarta nepikeun riwayat hirupna (CV) sacara singget.</li>
+                                <li>Ngatur giliran nyarita antara pangjejer jeung pamilon (peserta) dina sési tanya jawab.</li>
+                                <li>Ngajaga kasaimbangan sawala sangkan teu nyimpang tina jejer jeung tetep nétral (teu mihak).</li>
+                                <li>Nyindekkeun (menyimpulkan) hasil sawala sarta nutup acara.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">2. Béda Panumbu Catur jeung Panata Acara</h4>
+                            <p class="text-sm"><strong>Panata acara (MC)</strong> tugasna ngatur runtuyan sakabéh acara ti mimiti nepi ka réngsé, sedengkeun <strong>Panumbu catur (Moderator)</strong> ngan ukur mingpin dina sési sawala/diskusi wungkul.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'bab-4',
+                bab: 'Bab 4',
+                title: 'Carita Pondok (Carpon)',
+                icon: 'book-text',
+                summary: 'Unsur intrinsik, ciri khas cerita pendek Sunda, serta membedakannya dengan dongeng.',
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-sunda-50 border border-sunda-200">
+                            <h4 class="font-bold text-sunda-900 mb-1">Wangenan Carita Pondok (Carpon)</h4>
+                            <p class="text-sm"><strong>Carpon</strong> nyaéta karya sastra wangun lancaran (prosa) rékaan (fiksi) anu ukuranna pondok (umumna 5.000–10.000 kecap, bisa dibaca sakali tamat dina waktu singget). Eusi caritana realistis (kaharti ku akal), béda jeung dongéng anu sok ngandung unsur pamohalan (mustahil).</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">Unsur Intrinsik Carpon</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong>1. Téma:</strong> Ide pokok atawa inti gagasan anu ngajiwaan sakabéh carita.
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong>2. Palaku & Watek:</strong> Tokoh anu ngalalakon dina carita katut sipatna (protagonis, antagonis, tritagonis).
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong>3. Latar (Setting):</strong> Katerangan ngeunaan tempat, waktu, jeung suasana lumangsungna kajadian.
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong>4. Galur (Alur):</strong> Runtuyan kajadian dina carita (galur mérélé/maju, mundur, atawa bobok tengah/campuran).
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong>5. Puseur Sawangan (Point of View):</strong> Posisi pangarang dina nyaritakeun (jalma kahiji "kuring" atawa jalma katilu "manéhna/ngaran tokoh").
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong>6. Amanat:</strong> Pesen moral anu hayang ditepikeun ku pangarang ka nu maca.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'bab-5',
+                bab: 'Bab 5',
+                title: 'Warta (Berita Basa Sunda)',
+                icon: 'newspaper',
+                summary: 'Kaidah jurnalistik 5W+1H (ADIKSIMBA) dan struktur piramida terbalik dalam penulisan berita Sunda.',
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-sunda-50 border border-sunda-200">
+                            <h4 class="font-bold text-sunda-900 mb-1">Naon ari Warta téh?</h4>
+                            <p class="text-sm"><strong>Warta</strong> (berita) nyaéta informasi ngeunaan hiji kajadian anu bener-bener lumangsung (faktual), anyar kénéh (aktual), sarta penting atawa narik perhatian balaréa, anu ditepikeun ngaliwatan média cetak (koran/majalah) atawa éléktronik (TV, radio, internét).</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">1. Unsur Warta (5W + 1H)</h4>
+                            <ul class="space-y-1.5 text-sm list-disc pl-5">
+                                <li><strong>What (Naon):</strong> Kajadian naon anu lumangsung?</li>
+                                <li><strong>Who (Saha):</strong> Saha waé anu kalibet dina éta kajadian?</li>
+                                <li><strong>When (Iraha):</strong> Iraha kajadianana lumangsung?</li>
+                                <li><strong>Where (Di mana):</strong> Di mana tempat kajadianana?</li>
+                                <li><strong>Why (Naha / Ku naon):</strong> Ku naon éta kajadian bisa lumangsung?</li>
+                                <li><strong>How (Kumaha):</strong> Kumaha prosés atawa runtuyan kajadianana?</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">2. Struktur Warta (Piramida Tibalik)</h4>
+                            <p class="text-sm">Warta ditulis maké pola <strong>piramida tibalik</strong>, dimimitian ku <strong>Judul (Headline)</strong>, tuluy <strong>Teras Warta (Lead)</strong> dina paragraf kahiji anu ngandung inti saripati kajadian paling penting, sarta <strong>Eusi Warta (Body)</strong> anu ngajéntrékeun rincian tambahan.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'bab-6',
+                bab: 'Bab 6',
+                title: 'Novel & Undak-usuk Basa Sunda',
+                icon: 'languages',
+                summary: 'Mengenal novel Sunda pertama (Baruang ka nu Ngarora) dan penerapan tatakrama bahasa Sunda yang tepat.',
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed">
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">1. Novel Dina Sastra Sunda</h4>
+                            <p class="text-sm mb-2"><strong>Novel</strong> nyaéta carita rékaan (fiksi) dina wangun lancaran (prosa) anu panjang, miboga galur carita anu kompleks, palakuna loba, sarta latar waktuna lega. Novel munggaran (pertama) dina sastra Sunda nyaéta <strong>"Baruang ka nu Ngarora"</strong> karya <strong>D.K. Ardiwinata</strong> anu medal taun 1914.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">2. Undak-usuk Basa Sunda (Tatakrama Basa)</h4>
+                            <p class="text-sm mb-3">Undak-usuk basa dipaké pikeun silih hormat antara nu nyarita jeung nu diajak nyarita:</p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden">
+                                    <thead class="bg-sunda-700 text-white">
+                                        <tr>
+                                            <th class="p-3">Basa Loma (Akrab/Sorangan)</th>
+                                            <th class="p-3">Basa Lemes keur Sorangan</th>
+                                            <th class="p-3">Basa Lemes keur Batur (Hormat)</th>
+                                            <th class="p-3">Arti Indonesia</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 bg-white">
+                                        <tr>
+                                            <td class="p-3 font-medium">Dahar</td>
+                                            <td class="p-3">Neda</td>
+                                            <td class="p-3 font-semibold text-sunda-700">Tuang</td>
+                                            <td class="p-3 text-slate-500">Makan</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-medium">Indit / Miang</td>
+                                            <td class="p-3">Mios</td>
+                                            <td class="p-3 font-semibold text-sunda-700">Angkat</td>
+                                            <td class="p-3 text-slate-500">Pergi / Berangkat</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-medium">Saré</td>
+                                            <td class="p-3">Mondok</td>
+                                            <td class="p-3 font-semibold text-sunda-700">Kulem</td>
+                                            <td class="p-3 text-slate-500">Tidur</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-medium">Balik</td>
+                                            <td class="p-3">Wangsul</td>
+                                            <td class="p-3 font-semibold text-sunda-700">Mulih</td>
+                                            <td class="p-3 text-slate-500">Pulang</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-medium">Boga</td>
+                                            <td class="p-3">Gaduh</td>
+                                            <td class="p-3 font-semibold text-sunda-700">Kagungan</td>
+                                            <td class="p-3 text-slate-500">Punya</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // 2. DATA CONTOH SOAL & PEMBAHASAN BERTAHAP
+        const CONTOH_SOAL_DATA = [
+            {
+                id: 'cs-1',
+                bab: 'Bab 2 • Sisindiran',
+                question: `Perhatikeun sempalan sisindiran di handap ieu:<br>
+                <div class="my-2 p-3 bg-slate-100 rounded-xl font-medium text-slate-800">
+                    "Majar manéh cengkéh konéng,<br>
+                    kulit peuteuy dina nyiru.<br>
+                    Majar manéh lengkéh konéng,<br>
+                    kulit beuteung mani nambru."
+                </div>
+                Ditilik tina wangun jeung eusina, sisindiran di luhur kaasup kana jenis...`,
+                options: [
+                    'A. Rarakitan silihasih',
+                    'B. Paparikan sésébréd',
+                    'C. Paparikan piwuruk',
+                    'D. Wawangsalan sésébréd'
+                ],
+                steps: [
+                    {
+                        title: 'Langkah 1: Identifikasi Wangun (Bentuk) Sisindiran',
+                        desc: 'Hitung jumlah barisnya: ada 4 baris (sapada = 4 padalisan), sehingga bukan Wawangsalan (yang hanya 2 baris). Perhatikan kata awal baris ke-1 ("Majar manéh") dan baris ke-3 ("Majar manéh"). Meskipun kata awalnya sama, baris ke-2 ("kulit peuteuy") dan ke-4 ("kulit beuteung") hanya memiliki kemiripan bunyi akhir (konéng - nyiru / konéng - nambru), sehingga dikategorikan sebagai Paparikan.'
+                    },
+                    {
+                        title: 'Langkah 2: Analisis Eusi (Isi/Sifat) Sisindiran',
+                        desc: 'Baca baris ke-3 dan ke-4 sebagai isi: "Majar manéh lengkéh konéng, kulit beuteung mani nambru" (Katanya langsing kuning langsat, padahal kulit perut berlipat-lipat). Kalimat ini bersifat candaan/sindiran lucu.'
+                    },
+                    {
+                        title: 'Langkah 3: Kesimpulan Jawaban',
+                        desc: 'Sisindiran yang berisi candaan atau sindiran jenaka disebut <strong>sésébréd</strong>. Maka jawaban yang tepat adalah <strong>B. Paparikan sésébréd</strong>.'
+                    }
+                ]
+            },
+            {
+                id: 'cs-2',
+                bab: 'Bab 6 • Undak-usuk Basa',
+                question: `Kalimah di handap ieu anu ngagunakeun undak-usuk basa Sunda anu merenah (bener) nyaéta...`,
+                options: [
+                    'A. "Abdi nembé tuang sareng réréncangan di kantin."',
+                    'B. "Pun bapa nembé neda di ruang makan."',
+                    'C. "Abdi nembé neda, ari Pa Guru nembé tuang."',
+                    'D. "Pa Guru nembé wangsul ti sakola tabuh dua."'
+                ],
+                steps: [
+                    {
+                        title: 'Langkah 1: Pahami Aturan Kecap "Dahar" (Makan)',
+                        desc: 'Dalam bahasa Sunda, kata "tuang" adalah basa lemes keur batur (hormat untuk orang lain), sedangkan "neda" adalah basa lemes keur sorangan (untuk diri sendiri).'
+                    },
+                    {
+                        title: 'Langkah 2: Eliminasi Pilihan yang Keliru',
+                        desc: 'Pilihan A salah karena memakai "tuang" untuk "abdi" (diri sendiri). Pilihan B salah karena memakai "neda" untuk "pun bapa" (orang tua/orang lain). Pilihan D salah karena "wangsul" untuk diri sendiri, sedangkan untuk Pa Guru seharusnya "mulih".'
+                    },
+                    {
+                        title: 'Langkah 3: Verifikasi Jawaban Benar',
+                        desc: 'Pilihan C tepat karena menggunakan "neda" untuk "abdi" dan "tuang" untuk "Pa Guru". Jawaban benar: <strong>C</strong>.'
+                    }
+                ]
+            },
+            {
+                id: 'cs-3',
+                bab: 'Bab 1 • Biantara',
+                question: `Dina acara paturay tineung kelas XII, ketua OSIS nepikeun biantara ku cara nyatetkeun gurat badag (poin-poin penting) eusi biantara dina kartu leutik, tuluy dimekarkeun sorangan nalika nyarita di luhur panggung. Métode biantara anu digunakeun disebut...`,
+                options: [
+                    'A. Métode Impromtu',
+                    'B. Métode Talaran',
+                    'C. Métode Manuskrip',
+                    'D. Métode Ékstémporan'
+                ],
+                steps: [
+                    {
+                        title: 'Langkah 1: Tangkap Kata Kunci pada Soal',
+                        desc: 'Kata kunci pada soal adalah "nyatetkeun gurat badag (poin-poin penting)" lalu dikembangkan secara lisan saat berpidato.'
+                    },
+                    {
+                        title: 'Langkah 2: Cocokkan dengan 4 Jenis Metode Biantara',
+                        desc: 'Impromtu = dadakan tanpa catatan; Talaran = menghafal penuh; Manuskrip = membaca naskah utuh; Ékstémporan = membawa catatan poin-poin penting.'
+                    },
+                    {
+                        title: 'Langkah 3: Kesimpulan Jawaban',
+                        desc: 'Jawaban yang paling tepat adalah <strong>D. Métode Ékstémporan</strong>.'
+                    }
+                ]
+            }
+        ];
+
+        // 3. BANK SOAL MINIMAL 30 SOAL (TERSEDIA 32 SOAL LENGKAP DENGAN PEMBAHASAN)
+        const BANK_SOAL = [
+            // --- BAB 1: BIANTARA (6 Soal) ---
+            {
+                id: 1,
+                topic: 'Biantara',
+                passage: '',
+                question: 'Nyarita di hareupeun balaréa kalawan ngandung maksud atawa tujuan nu tangtu dina hiji acara disebut...',
+                options: ['Biantara', 'Wawancara', 'Paguneman', 'Sawala'],
+                correctIndex: 0,
+                explanation: 'Biantara (pidato) nyaéta kagiatan nyarita di hareupeun balaréa pikeun nepikeun maksud, informasi, atawa pangbagéa.'
+            },
+            {
+                id: 2,
+                topic: 'Biantara',
+                passage: '"Puji sinareng sukur mangga urang sanggakeun ka hadirat Alloh SWT anu parantos maparin nikmat séhat ka urang sadaya..."',
+                question: 'Sempalan téks di luhur mangrupa bagian tina struktur biantara anu disebut...',
+                options: ['Bubuka', 'Eusi', 'Panutup', 'Kacindekan'],
+                correctIndex: 0,
+                explanation: 'Kalimah muji sukur ka Gusti Alloh mangrupa bagian tina bubuka (mukadimah) dina biantara.'
+            },
+            {
+                id: 3,
+                topic: 'Biantara',
+                passage: '',
+                question: 'Métode biantara anu dilaksanakeun sacara ngadadak tanpa persiapan naskah atawa catetan saméméhna disebut métode...',
+                options: ['Impromtu', 'Ékstémporan', 'Manuskrip', 'Talaran'],
+                correctIndex: 0,
+                explanation: 'Impromtu hartina biantara dadakan tanpa persiapan naskah ti anggalna.'
+            },
+            {
+                id: 4,
+                topic: 'Biantara',
+                passage: '',
+                question: 'Dina padika biantara T.A.M.A.N, kecap "Munel" ngandung harti yén biantara téh kudu...',
+                options: ['Loba mangpaatna sarta berbobot eusina', 'Lancar jeung teu geumpeur nyaritana', 'Alus undak-usuk basana', 'Luyu jeung intonasi sora'],
+                correctIndex: 0,
+                explanation: 'Munel hartina padet, berbobot, sarta loba mangpaat jeung élmu dina eusi biantarana.'
+            },
+            {
+                id: 5,
+                topic: 'Biantara',
+                passage: '',
+                question: 'Sangkan teu grogi jeung leuwih siap, saurang siswa ngapalkeun sakabéh naskah biantara ti awal nepi ka ahir saméméh tampil. Métode ieu disebut...',
+                options: ['Talaran (Memoriter)', 'Naskah (Manuskrip)', 'Ékstémporan', 'Impromtu'],
+                correctIndex: 0,
+                explanation: 'Talaran (memoriter) nyaéta métode biantara ku cara ngapalkeun sakabéh eusi téks.'
+            },
+            {
+                id: 6,
+                topic: 'Biantara',
+                passage: '"Rupina sakitu anu kapihatur, hapunten bilih aya basa anu kirang merenah kana manah..."',
+                question: 'Ungkara di luhur ilaharna ditepikeun dina bagian...',
+                options: ['Panutup biantara', 'Bubuka biantara', 'Eusi biantara', 'Salam pamuka'],
+                correctIndex: 0,
+                explanation: 'Sanduk-sanduk ménta dihampura mangrupa bagian tina panutup biantara saméméh salam panutup.'
+            },
+
+            // --- BAB 2: SISINDIRAN (6 Soal) ---
+            {
+                id: 7,
+                topic: 'Sisindiran',
+                passage: 'Sing getol nginum jajamu,\nNu guna nguatkeun urat.\nSing getol néangan élmu,\nNu guna dunya ahérat.',
+                question: 'Ditilik tina wangun jeung eusina, sisindiran di luhur kaasup kana...',
+                options: ['Rarakitan piwuruk', 'Paparikan silihasih', 'Wawangsalan piwuruk', 'Rarakitan sésébréd'],
+                correctIndex: 0,
+                explanation: 'Kecap mimiti "Sing getol" jeung "Nu guna" dibalikan deui dina eusi (ciri rarakitan), sarta eusina mangrupa naséhat néangan élmu (piwuruk).'
+            },
+            {
+                id: 8,
+                topic: 'Sisindiran',
+                passage: '',
+                question: 'Unggal padalisan (baris) dina sisindiran wangun paparikan jeung rarakitan umumna diwangun ku sabaraha engang (suku kata)?',
+                options: ['8 engang', '6 engang', '10 engang', '12 engang'],
+                correctIndex: 0,
+                explanation: 'Patokan guru wilangan dina sisindiran Sunda nyaéta 8 engang dina unggal padalisanna.'
+            },
+            {
+                id: 9,
+                topic: 'Sisindiran',
+                passage: 'Belut sisit saba darat,\nkapiraray siang wengi.',
+                question: 'Wangsal (jawaban tatarucingan) anu nyumput dina sisindiran di luhur nyaéta...',
+                options: ['Oray', 'Lauk', 'Belut', 'Kadal'],
+                correctIndex: 0,
+                explanation: '"Belut sisit saba darat" hartina oray (ular). Kecap "oray" murwakanti jeung kecap "kapiraray" dina baris kadua.'
+            },
+            {
+                id: 10,
+                topic: 'Sisindiran',
+                passage: 'Kasugri para wargi,\nHayu urang ngamumulé basa.\nSangkan budaya lestari,\nTeu tumpur ku jaman ayeuna.',
+                question: 'Dina sisindiran, dua baris kahiji disebut...',
+                options: ['Cangkang', 'Eusi', 'Wangsal', 'Purwakanti'],
+                correctIndex: 0,
+                explanation: 'Dua padalisan kahiji dina sisindiran disebut cangkang (sampiran), sedengkeun dua padalisan panungtung disebut eusi.'
+            },
+            {
+                id: 11,
+                topic: 'Sisindiran',
+                passage: 'Saha anu bisa ngabédakeun wawangsalan jeung paparikan?',
+                question: 'Ciri utama anu ngabédakeun wawangsalan jeung paparikan/rarakitan nyaéta...',
+                options: ['Wawangsalan mah sapadana ngan diwangun ku 2 padalisan', 'Wawangsalan mah sapadana diwangun ku 4 padalisan', 'Wawangsalan teu miboga cangkang', 'Wawangsalan eusina ngan ukur banyol'],
+                correctIndex: 0,
+                explanation: 'Paparikan jeung rarakitan diwangun ku 4 padalisan sapadana, sedengkeun wawangsalan ngan diwangun ku 2 padalisan.'
+            },
+            {
+                id: 12,
+                topic: 'Sisindiran',
+                passage: 'Aya listrik di masigit,\ncaangna ka mana-mana.\nAya istri jangkung alit,\nkarangan dina pipina.',
+                question: 'Sisindiran di luhur miboga sipat atawa eusi...',
+                options: ['Silihasih', 'Piwuruk', 'Sésébréd', 'Kritik sosial'],
+                correctIndex: 0,
+                explanation: 'Eusina muji kageulisan wanoja ("istri jangkung alit, karangan dina pipina"), jadi kaasup kana sisindiran silihasih.'
+            },
+
+            // --- BAB 3: PANUMBU CATUR (5 Soal) ---
+            {
+                id: 13,
+                topic: 'Panumbu Catur',
+                passage: '',
+                question: 'Jalma anu pancénna mingpin, ngatur, jeung ngarahkeun lumangsungna kagiatan sawala (diskusi) disebut...',
+                options: ['Panumbu catur', 'Panata acara', 'Pangjejer', 'Girang serat'],
+                correctIndex: 0,
+                explanation: 'Panumbu catur nyaéta istilah basa Sunda pikeun moderator dina diskusi/sawala.'
+            },
+            {
+                id: 14,
+                topic: 'Panumbu Catur',
+                passage: '',
+                question: 'Bédana pancén panumbu catur jeung panata acara (MC) nyaéta...',
+                options: ['Panumbu catur mingpin sési diskusi, ari panata acara ngatur runtuyan sakabéh acara', 'Panumbu catur nulis notulén, ari panata acara nepikeun materi', 'Panumbu catur muka acara, ari panata acara nanya ka narasumber', 'Teu aya bédana, duanana sarua'],
+                correctIndex: 0,
+                explanation: 'Panata acara (MC) ngatur sakabéh runtuyan acara, sedengkeun panumbu catur (moderator) fokus mingpin jalanna sawala/diskusi.'
+            },
+            {
+                id: 15,
+                topic: 'Panumbu Catur',
+                passage: '',
+                question: 'Sikep anu kudu dipiboga ku saurang panumbu catur nalika aya pamilon sawala anu béda pamadegan nyaéta...',
+                options: ['Nétral sarta teu mihak ka salah sahiji pihak', 'Mihak ka pamilon anu sorana paling tarik', 'Ngeureunkeun sawala sarta nyarékan pamilon', 'Méré kasempetan ngan ka babaturanana wungkul'],
+                correctIndex: 0,
+                explanation: 'Panumbu catur wajib bersikap nétral, adil, jeung bijaksana dina ngatur béda pamadegan.'
+            },
+            {
+                id: 16,
+                topic: 'Panumbu Catur',
+                passage: '"Mangga ka sadérék Andi ti kelas XI IPA 2 dihaturanan kanggo ngadugikeun patarosanana ka pangjejer."',
+                question: 'Kalimah di luhur diucapkeun ku panumbu catur dina tahap...',
+                options: ['Sési tanya jawab', 'Muka acara', 'Ngawanohkeun pangjejer', 'Nutup sawala'],
+                correctIndex: 0,
+                explanation: 'Méré kasempetan ka pamilon pikeun nanya mangrupa bagian tina sési tanya jawab dina sawala.'
+            },
+            {
+                id: 17,
+                topic: 'Panumbu Catur',
+                passage: '',
+                question: 'Jalma anu pancénna nyatetkeun sakabéh lumangsungna jeung hasil sawala disebut...',
+                options: ['Girang serat (Notulis)', 'Panumbu catur', 'Pangjejer', 'Pamilon'],
+                correctIndex: 0,
+                explanation: 'Girang serat (notulis) nyaéta jalma anu nyatetkeun sakabéh prosés jeung kacindekan sawala.'
+            },
+
+            // --- BAB 4: CARITA PONDOK (5 Soal) ---
+            {
+                id: 18,
+                topic: 'Carita Pondok',
+                passage: '',
+                question: 'Ciri utama anu ngabédakeun carita pondok (carpon) jeung dongéng nyaéta...',
+                options: ['Carpon mah caritana realistis (kaharti ku akal), ari dongéng sok ngandung unsur pamohalan', 'Carpon mah panjang pisan, ari dongéng pondok', 'Carpon nyaritakeun sasatoan, ari dongéng nyaritakeun raja', 'Carpon ditulis dina wangun puisi, ari dongéng prosa'],
+                correctIndex: 0,
+                explanation: 'Carpon mangrupa sastra modérn anu caritana realistis (logis), sedengkeun dongéng sastra heubeul anu loba unsur pamohalan (mustahil).'
+            },
+            {
+                id: 19,
+                topic: 'Carita Pondok',
+                passage: '"Hujan ngaririncik ti isuk kénéh. Di téras imah anu geus mimiti ruksak, Kang Dadi ngalamun neuteup langit nu angkeub..."',
+                question: 'Unsur intrinsik anu paling nonjol dina sempalan carpon di luhur nyaéta...',
+                options: ['Latar tempat, waktu, jeung suasana', 'Amanat carita', 'Galur mundur', 'Puseur sawangan jalma kahiji'],
+                correctIndex: 0,
+                explanation: 'Kecap "isuk kénéh" (waktu), "di téras imah" (tempat), jeung "hujan ngaririncik / angkeub" (suasana) nuduhkeun latar (setting).'
+            },
+            {
+                id: 20,
+                topic: 'Carita Pondok',
+                passage: '',
+                question: 'Runtuyan kajadian anu ngawangun hiji carita ti mimiti nepi ka ahir disebut...',
+                options: ['Galur (Alur)', 'Téma', 'Palaku', 'Amanat'],
+                correctIndex: 0,
+                explanation: 'Galur (alur) nyaéta runtuyan kajadian dina carita (bisa maju/mérélé, mundur, atawa campuran).'
+            },
+            {
+                id: 21,
+                topic: 'Carita Pondok',
+                passage: '',
+                question: 'Lamun pangarang dina carpon ngagunakeun kecap "kuring" minangka palaku utama anu nyaritakeun lalampahanana sorangan, puseur sawanganana disebut...',
+                options: ['Jalma kahiji (Akuan)', 'Jalma katilu sarwa nyaho', 'Jalma kadua', 'Panitén luar'],
+                correctIndex: 0,
+                explanation: 'Pamakéan kecap sulur "kuring" (saya/aku) nuduhkeun puseur sawangan jalma kahiji.'
+            },
+            {
+                id: 22,
+                topic: 'Carita Pondok',
+                passage: '',
+                question: 'Pesen moral atawa palajaran kahadéan anu hayang ditepikeun ku pangarang ka nu maca carpon disebut...',
+                options: ['Amanat', 'Téma', 'Latar', 'Watek'],
+                correctIndex: 0,
+                explanation: 'Amanat nyaéta pesen atawa piwuruk anu dikandung dina hiji karya sastra.'
+            },
+
+            // --- BAB 5: WARTA (5 Soal) ---
+            {
+                id: 23,
+                topic: 'Warta',
+                passage: '',
+                question: 'Warta anu alus kudu miboga sifat "aktual", maksudna nyaéta...',
+                options: ['Kajadianana anyar kénéh lumangsung (hangat kénéh)', 'Caritana rékaan pangarang', 'Geus lumangsung puluhan taun ka tukang', 'Eusina opini pribadi wartawan'],
+                correctIndex: 0,
+                explanation: 'Aktual hartina kajadianana anyar kénéh lumangsung sarta keur ramé diperhatikeun ku balaréa.'
+            },
+            {
+                id: 24,
+                topic: 'Warta',
+                passage: '"Poé Salasa (12/11), ratusan siswa SMAN 1 Cisarua ngayakeun kagiatan melak sarébu tangkal di suku Gunung Gede pikeun nyegah longsor."',
+                question: 'Unsur warta "Why" (Naha/Ku naon) dina sempalan warta di luhur nyaéta...',
+                options: ['Pikeun nyegah longsor', 'Poé Salasa (12/11)', 'Ratusan siswa SMAN 1 Cisarua', 'Di suku Gunung Gede'],
+                correctIndex: 0,
+                explanation: 'Unsur Why ngajawab alesan/tujuan kajadian, nyaéta "pikeun nyegah longsor".'
+            },
+            {
+                id: 25,
+                topic: 'Warta',
+                passage: '',
+                question: 'Dina nulis téks warta, informasi anu paling penting ditempatkeun di bagian awal (teras warta), tuluy dituturkeun ku rincian tambahan. Pola ieu disebut...',
+                options: ['Piramida tibalik', 'Piramida ajeg', 'Galur bobok tengah', 'Déskripsi bebas'],
+                correctIndex: 0,
+                explanation: 'Struktur jurnalistik warta ngagunakeun pola piramida tibalik (ti nu paling penting ka nu kurang penting).'
+            },
+            {
+                id: 26,
+                topic: 'Warta',
+                passage: '',
+                question: 'Paragraf kahiji dina warta anu ngandung saripati tina sakabéh eusi warta disebut...',
+                options: ['Teras warta (Lead)', 'Judul warta (Headline)', 'Eusi warta (Body)', 'Panutup warta'],
+                correctIndex: 0,
+                explanation: 'Teras warta (lead) nyaéta paragraf bubuka anu ngaringkes inti kajadian 5W+1H.'
+            },
+            {
+                id: 27,
+                topic: 'Warta',
+                passage: '',
+                question: 'Koran atawa majalah Sunda anu masih terbit nepi ka kiwari sarta jadi média pikeun maca warta basa Sunda di antarana nyaéta...',
+                options: ['Manglé jeung Galura', 'Kompas jeung Tempo', 'Pikiran Rakyat jeung Republika', 'Bobo jeung Kawanku'],
+                correctIndex: 0,
+                explanation: 'Majalah Manglé jeung koran Galura mangrupa média cetak basa Sunda anu kawentar di Jawa Barat.'
+            },
+
+            // --- BAB 6: NOVEL & UNDAK-USUK BASA (5 Soal) ---
+            {
+                id: 28,
+                topic: 'Novel & Undak-usuk',
+                passage: '',
+                question: 'Novel munggaran (pertama) dina sastra Sunda anu medal taun 1914 sarta dikarang ku D.K. Ardiwinata judulna nyaéta...',
+                options: ['Baruang ka nu Ngarora', 'Lain Éta', 'Pipisahan', 'Si Kabayan Jadi Dukun'],
+                correctIndex: 0,
+                explanation: '"Baruang ka nu Ngarora" karya D.K. Ardiwinata (1914) kacatet minangka novel munggaran dina sastra Sunda.'
+            },
+            {
+                id: 29,
+                topic: 'Novel & Undak-usuk',
+                passage: '',
+                question: 'Basa lemes keur sorangan tina kecap "saré" (tidur) nyaéta..., sedengkeun basa lemes keur batur nyaéta...',
+                options: ['Mondok — Kulem', 'Kulem — Mondok', 'Saré — Kulem', 'Mondok — Saré'],
+                correctIndex: 0,
+                explanation: 'Keur diri sorangan dipaké kecap "mondok" (Abdi nembé mondok), sedengkeun keur batur/kolot dipaké "kulem" (Pun aki nuju kulem).'
+            },
+            {
+                id: 30,
+                topic: 'Novel & Undak-usuk',
+                passage: '"Pun biang nembé ... ti pasar nyandak sayuran."',
+                question: 'Kecap anu merenah pikeun ngalengkepan kalimah di luhur nyaéta...',
+                options: ['Mulih', 'Wangsul', 'Balik', 'Mios'],
+                correctIndex: 0,
+                explanation: 'Kusabab subjekna "pun biang" (ibu/orang tua), kecap pulang anu hormat (lemes keur batur) nyaéta "mulih".'
+            },
+            {
+                id: 31,
+                topic: 'Novel & Undak-usuk',
+                passage: '',
+                question: 'Bédana novel jeung carpon (carita pondok) ditilik tina ukuran jeung eusi caritana nyaéta...',
+                options: ['Novel mah caritana panjang, galurna kompleks, jeung palakuna loba', 'Novel mah pondok, ari carpon panjang pisan', 'Novel teu boga amanat, ari carpon boga', 'Novel ditulis ku puisi, ari carpon ku prosa'],
+                correctIndex: 0,
+                explanation: 'Novel mangrupa prosa panjang anu miboga konflik berlapis, palaku loba, sarta latar waktu anu lega.'
+            },
+            {
+                id: 32,
+                topic: 'Novel & Undak-usuk',
+                passage: '"Pa, hapunten abdi badé ... ti payun margi aya kaperyogian di bumi."',
+                question: 'Kecap anu luyu jeung undak-usuk basa pikeun ngeusian titik-titik di luhur nyaéta...',
+                options: ['Mios', 'Angkat', 'Indit', 'Jengkar'],
+                correctIndex: 0,
+                explanation: 'Keur diri sorangan ("abdi") anu hormat ka batur, kecap pergi/berangkat anu bener nyaéta "mios" (sedengkeun "angkat" pikeun batur).'
+            }
+        ];
+
+        // ==================== MANAJEMEN STATE & PENYIMPANAN LOKAL (LOCALSTORAGE) ====================
+        const STORAGE_KEY = 'belajar_asyik_sunda_v1';
+
+        let appState = {
+            completedChapters: [], // array id bab, misal ['bab-1', 'bab-2']
+            quizAttempts: 0,
+            bestScore: null,
+            lastScore: null,
+            wrongQuestionIds: [], // menyimpan ID soal yang salah untuk fitur mengulang soal salah
+            activeChapterId: 'bab-1'
+        };
+
+        // State Kuis Aktif
+        let quizConfig = {
+            count: 10,
+            topic: 'ALL'
+        };
+
+        let currentQuiz = {
+            isRetryMode: false,
+            questions: [], // array soal yang sudah diacak beserta opsi yang diacak
+            userAnswers: {}, // { questionIndex: selectedOptionIndex }
+            currentIndex: 0
+        };
+
+        // Muat progres dari LocalStorage
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat progres lokal:', e);
+            }
+            updateDashboardUI();
+        }
+
+        // Simpan progres ke LocalStorage
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Gagal menyimpan progres lokal:', e);
+            }
+            updateDashboardUI();
+        }
+
+        // ==================== NOTIFIKASI TOAST ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-sunda-800 text-white' : (type === 'warning' ? 'bg-amber-600 text-white' : 'bg-slate-800 text-white');
+            
+            toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==================== NAVIGASI TAB ====================
+        function switchTab(tabName) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Update tombol navigasi desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-sunda-700', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeDesktopBtn = document.getElementById(`nav-${tabName}`);
+            if (activeDesktopBtn) {
+                activeDesktopBtn.classList.add('bg-white', 'text-sunda-700', 'shadow-sm');
+                activeDesktopBtn.classList.remove('text-slate-600');
+            }
+
+            // Update tombol navigasi mobile
+            document.querySelectorAll('.m-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-sunda-50', 'text-sunda-700');
+                btn.classList.add('text-slate-600');
+            });
+            const activeMobileBtn = document.getElementById(`m-nav-${tabName}`);
+            if (activeMobileBtn) {
+                activeMobileBtn.classList.add('bg-sunda-50', 'text-sunda-700');
+                activeMobileBtn.classList.remove('text-slate-600');
+            }
+
+            if (tabName === 'kuis') {
+                updateSetupRetryBox();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== RENDER DASHBOARD & BERANDA ====================
+        function updateDashboardUI() {
+            const totalBab = MATERI_DATA.length;
+            const doneBab = appState.completedChapters.length;
+            const pct = Math.round((doneBab / totalBab) * 100);
+
+            document.getElementById('header-progress-text').textContent = `Progres: ${pct}%`;
+            document.getElementById('stat-materi-count').textContent = `${doneBab} / ${totalBab}`;
+            document.getElementById('stat-materi-pct').textContent = `${pct}%`;
+            document.getElementById('stat-materi-bar').style.width = `${pct}%`;
+            document.getElementById('materi-badge-status').textContent = `${doneBab} dari ${totalBab} Bab`;
+
+            document.getElementById('stat-best-score').textContent = appState.bestScore !== null ? appState.bestScore : '-';
+            document.getElementById('stat-last-score').textContent = appState.lastScore !== null ? `Nilai terakhir: ${appState.lastScore}` : 'Belum ada riwayat kuis';
+            document.getElementById('stat-quiz-attempts').textContent = appState.quizAttempts;
+
+            const wrongCount = appState.wrongQuestionIds.length;
+            document.getElementById('stat-wrong-count').textContent = wrongCount;
+            const btnHomeRetry = document.getElementById('btn-home-retry');
+            btnHomeRetry.disabled = wrongCount === 0;
+
+            renderHomeTopicsGrid();
+        }
+
+        function renderHomeTopicsGrid() {
+            const grid = document.getElementById('home-topics-grid');
+            grid.innerHTML = MATERI_DATA.map(item => {
+                const isDone = appState.completedChapters.includes(item.id);
+                return `
+                    <div onclick="openChapterFromHome('${item.id}')" class="group cursor-pointer bg-white rounded-2xl border ${isDone ? 'border-sunda-300 bg-sunda-50/30' : 'border-slate-200'} p-5 hover:shadow-md hover:border-sunda-500 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sunda-100 text-sunda-800">${item.bab}</span>
+                                ${isDone 
+                                    ? '<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Selesai</span>' 
+                                    : '<span class="text-xs font-medium text-slate-400 group-hover:text-sunda-600">Pelajari &rarr;</span>'}
+                            </div>
+                            <h4 class="font-display font-bold text-base text-slate-900 group-hover:text-sunda-700 transition-colors">${item.title}</h4>
+                            <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">${item.summary}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openChapterFromHome(chapterId) {
+            appState.activeChapterId = chapterId;
+            switchTab('materi');
+            renderMateriSection();
+        }
+
+        // ==================== RENDER MATERI LENGKAP ====================
+        function renderMateriSection() {
+            const sidebar = document.getElementById('materi-sidebar');
+            const contentArea = document.getElementById('materi-content-area');
+
+            sidebar.innerHTML = MATERI_DATA.map(item => {
+                const isActive = item.id === appState.activeChapterId;
+                const isDone = appState.completedChapters.includes(item.id);
+                return `
+                    <button onclick="selectChapter('${item.id}')" class="w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 ${isActive ? 'bg-sunda-700 text-white border-sunda-700 shadow-md' : 'bg-white text-slate-800 border-slate-200 hover:border-sunda-400'}">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-sunda-200' : 'text-sunda-600'}">${item.bab}</span>
+                            <h4 class="font-display font-bold text-sm mt-0.5">${item.title}</h4>
+                        </div>
+                        ${isDone ? `<i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 ${isActive ? 'text-emas-500' : 'text-emerald-600'}"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            const activeChapter = MATERI_DATA.find(m => m.id === appState.activeChapterId) || MATERI_DATA[0];
+            const isChapterDone = appState.completedChapters.includes(activeChapter.id);
+
+            contentArea.innerHTML = `
+                <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-sunda-600 uppercase tracking-wider">${activeChapter.bab}</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">${activeChapter.title}</h3>
+                    </div>
+                    <button onclick="toggleChapterComplete('${activeChapter.id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 self-start ${isChapterDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-sunda-600 text-white hover:bg-sunda-700 shadow-sm'}">
+                        <i data-lucide="${isChapterDone ? 'check-circle' : 'circle'}" class="w-4 h-4"></i>
+                        ${isChapterDone ? 'Sudah Dipelajari' : 'Tandai Selesai Dibaca'}
+                    </button>
+                </div>
+                ${activeChapter.content}
+            `;
+            lucide.createIcons();
+        }
+
+        function selectChapter(chapterId) {
+            appState.activeChapterId = chapterId;
+            renderMateriSection();
+        }
+
+        function toggleChapterComplete(chapterId) {
+            const idx = appState.completedChapters.indexOf(chapterId);
+            if (idx === -1) {
+                appState.completedChapters.push(chapterId);
+                showToast('Mantap! Progres bab berhasil disimpan.');
+            } else {
+                appState.completedChapters.splice(idx, 1);
+                showToast('Status selesai dibatalkan.', 'info');
+            }
+            saveProgress();
+            renderMateriSection();
+        }
+
+        // ==================== RENDER CONTOH SOAL BERTAHAP ====================
+        function renderContohSoal() {
+            const container = document.getElementById('contoh-soal-container');
+            container.innerHTML = CONTOH_SOAL_DATA.map((item, idx) => `
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-emas-100 text-emas-600 text-xs font-bold">Contoh Soal #${idx + 1} • ${item.bab}</span>
+                    </div>
+                    <div class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                        ${item.question}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                        ${item.options.map(opt => `
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-medium">${opt}</div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Tombol Buka Pembahasan Bertahap -->
+                    <div class="pt-2">
+                        <button onclick="toggleStepSolution('${item.id}')" id="btn-step-${item.id}" class="px-4 py-2.5 rounded-xl bg-sunda-50 hover:bg-sunda-100 text-sunda-800 border border-sunda-200 text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-emas-500"></i>
+                            <span>Lihat Pembahasan Bertahap</span>
+                        </button>
+
+                        <div id="steps-${item.id}" class="hidden mt-4 space-y-3 border-t border-slate-100 pt-4">
+                            ${item.steps.map((step, sIdx) => `
+                                <div class="p-4 rounded-2xl bg-slate-50 border-l-4 border-sunda-600 space-y-1">
+                                    <h5 class="text-xs sm:text-sm font-bold text-sunda-800">${step.title}</h5>
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${step.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleStepSolution(id) {
+            const box = document.getElementById(`steps-${id}`);
+            const btn = document.getElementById(`btn-step-${id}`);
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btn.querySelector('span').textContent = 'Sembunyikan Pembahasan';
+            } else {
+                box.classList.add('hidden');
+                btn.querySelector('span').textContent = 'Lihat Pembahasan Bertahap';
+            }
+        }
+
+        // ==================== LOGIKA KUIS & PENGACAKAN (FISHER-YATES) ====================
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Mengacak urutan soal sekaligus mengacak urutan opsi jawaban per soal
+        function prepareShuffledQuestions(rawQuestions) {
+            const shuffledQs = shuffleArray(rawQuestions);
+            return shuffledQs.map(q => {
+                const optionObjects = q.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.correctIndex
+                }));
+                const shuffledOptions = shuffleArray(optionObjects);
+                return {
+                    ...q,
+                    shuffledOptions
+                };
+            });
+        }
+
+        function selectQuizCount(count) {
+            quizConfig.count = count;
+            [10, 20, 30].forEach(num => {
+                const btn = document.getElementById(`opt-count-${num}`);
+                if (num === count) {
+                    btn.className = 'count-opt-btn p-4 rounded-2xl border-2 border-sunda-600 bg-sunda-50 text-center transition-all';
+                    btn.querySelector('span:first-child').className = 'block text-2xl font-display font-extrabold text-sunda-800';
+                    btn.querySelector('span:last-child').className = 'text-xs font-medium text-sunda-700';
+                } else {
+                    btn.className = 'count-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-sunda-300 bg-white text-center transition-all';
+                    btn.querySelector('span:first-child').className = 'block text-2xl font-display font-extrabold text-slate-800';
+                    btn.querySelector('span:last-child').className = 'text-xs font-medium text-slate-500';
+                }
+            });
+        }
+
+        function updateSetupRetryBox() {
+            const box = document.getElementById('setup-retry-box');
+            const numSpan = document.getElementById('setup-wrong-num');
+            if (appState.wrongQuestionIds.length > 0) {
+                box.classList.remove('hidden');
+                numSpan.textContent = appState.wrongQuestionIds.length;
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function startNewQuiz() {
+            const topicFilter = document.getElementById('quiz-topic-filter').value;
+            let pool = BANK_SOAL;
+
+            if (topicFilter !== 'ALL') {
+                pool = BANK_SOAL.filter(q => q.topic === topicFilter);
+            }
+
+            // Ambil maksimal sesuai jumlah yang dipilih
+            const count = Math.min(quizConfig.count, pool.length);
+            const selectedRaw = shuffleArray(pool).slice(0, count);
+
+            currentQuiz = {
+                isRetryMode: false,
+                questions: prepareShuffledQuestions(selectedRaw),
+                userAnswers: {},
+                currentIndex: 0
+            };
+
+            launchQuizScreen();
+        }
+
+        function startWrongQuestionsQuiz() {
+            if (appState.wrongQuestionIds.length === 0) {
+                showToast('Tidak ada soal salah untuk diulang.', 'info');
+                return;
+            }
+
+            const wrongPool = BANK_SOAL.filter(q => appState.wrongQuestionIds.includes(q.id));
+            currentQuiz = {
+                isRetryMode: true,
+                questions: prepareShuffledQuestions(wrongPool),
+                userAnswers: {},
+                currentIndex: 0
+            };
+
+            switchTab('kuis');
+            launchQuizScreen();
+        }
+
+        function launchQuizScreen() {
+            document.getElementById('quiz-setup-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+
+            const badge = document.getElementById('quiz-mode-badge');
+            if (currentQuiz.isRetryMode) {
+                badge.textContent = 'Mode Ulangi Soal Salah';
+                badge.className = 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800';
+            } else {
+                badge.textContent = 'Evaluasi Mandiri';
+                badge.className = 'px-2.5 py-1 rounded-lg bg-sunda-100 text-sunda-800';
+            }
+
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            const idx = currentQuiz.currentIndex;
+            const total = currentQuiz.questions.length;
+            const q = currentQuiz.questions[idx];
+
+            document.getElementById('quiz-current-num').textContent = idx + 1;
+            document.getElementById('quiz-total-num').textContent = total;
+            document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+            document.getElementById('question-topic-tag').textContent = q.topic;
+            const isAnswered = currentQuiz.userAnswers[idx] !== undefined;
+            const statusEl = document.getElementById('question-answered-status');
+            statusEl.textContent = isAnswered ? 'Sudah dipilih' : 'Belum dijawab';
+            statusEl.className = isAnswered ? 'text-xs font-bold text-sunda-600' : 'text-xs font-medium text-slate-400';
+
+            const passageBox = document.getElementById('question-passage-box');
+            if (q.passage && q.passage.trim() !== '') {
+                passageBox.classList.remove('hidden');
+                passageBox.innerHTML = q.passage.replace(/\n/g, '<br>');
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            document.getElementById('question-text').textContent = q.question;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = q.shuffledOptions.map((opt, optIdx) => {
+                const selected = currentQuiz.userAnswers[idx] === optIdx;
+                return `
+                    <button type="button" onclick="selectOption(${optIdx})" class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ${selected ? 'border-sunda-600 bg-sunda-50/80 shadow-sm' : 'border-slate-200 hover:border-sunda-300 bg-white'}">
+                        <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${selected ? 'bg-sunda-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="text-sm sm:text-base font-medium text-slate-800 pt-0.5">${opt.text}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Render Pills Navigasi
+            const pillsContainer = document.getElementById('question-pills');
+            pillsContainer.innerHTML = currentQuiz.questions.map((_, pIdx) => {
+                const answered = currentQuiz.userAnswers[pIdx] !== undefined;
+                const active = pIdx === idx;
+                let pillClass = 'bg-slate-100 text-slate-600 border-slate-200';
+                if (active) pillClass = 'bg-slate-900 text-white border-slate-900 ring-2 ring-slate-300';
+                else if (answered) pillClass = 'bg-sunda-100 text-sunda-800 border-sunda-300 font-bold';
+
+                return `<button onclick="jumpToQuestion(${pIdx})" class="w-8 h-8 rounded-lg border text-xs font-semibold transition-all ${pillClass}">${pIdx + 1}</button>`;
+            }).join('');
+
+            // Tombol Navigasi Bawah
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            const btnNext = document.getElementById('btn-next-q');
+            const btnFinish = document.getElementById('btn-finish-q');
+
+            if (idx === total - 1) {
+                btnNext.classList.add('hidden');
+                btnFinish.classList.remove('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnFinish.classList.add('hidden');
+            }
+        }
+
+        function selectOption(optIdx) {
+            currentQuiz.userAnswers[currentQuiz.currentIndex] = optIdx;
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuiz.currentIndex > 0) {
+                currentQuiz.currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuiz.currentIndex < currentQuiz.questions.length - 1) {
+                currentQuiz.currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentQuiz.currentIndex = idx;
+            renderCurrentQuestion();
+        }
+
+        // ==================== KOREKSI OTOMATIS & HASIL EVALUASI ====================
+        let lastSessionWrongIds = [];
+
+        function finishQuiz() {
+            const total = currentQuiz.questions.length;
+            const answeredCount = Object.keys(currentQuiz.userAnswers).length;
+
+            if (answeredCount < total) {
+                const unanswered = total - answeredCount;
+                showToast(`Masih ada ${unanswered} soal belum dijawab, tetapi tetap dikoreksi.`, 'warning');
+            }
+
+            let correctCount = 0;
+            lastSessionWrongIds = [];
+
+            currentQuiz.questions.forEach((q, idx) => {
+                const userOptIdx = currentQuiz.userAnswers[idx];
+                const isCorrect = userOptIdx !== undefined && q.shuffledOptions[userOptIdx].isCorrect;
+
+                if (isCorrect) {
+                    correctCount++;
+                    // Jika sebelumnya ada di daftar salah, hapus karena sekarang sudah benar
+                    appState.wrongQuestionIds = appState.wrongQuestionIds.filter(id => id !== q.id);
+                } else {
+                    lastSessionWrongIds.push(q.id);
+                    if (!appState.wrongQuestionIds.includes(q.id)) {
+                        appState.wrongQuestionIds.push(q.id);
+                    }
+                }
+            });
+
+            const wrongCount = total - correctCount;
+            const score = Math.round((correctCount / total) * 100);
+
+            // Update Progres Siswa
+            appState.quizAttempts += 1;
+            appState.lastScore = score;
+            if (appState.bestScore === null || score > appState.bestScore) {
+                appState.bestScore = score;
+            }
+            saveProgress();
+
+            // Tampilkan Layar Hasil
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            document.getElementById('result-score-value').textContent = score;
+            document.getElementById('result-total-q').textContent = total;
+            document.getElementById('result-correct-q').textContent = correctCount;
+            document.getElementById('result-wrong-q').textContent = wrongCount;
+
+            let predicate = 'Terus Berlatih!';
+            if (score >= 90) predicate = 'Sae Pisan! (Istimewa)';
+            else if (score >= 75) predicate = 'Alus! (Tuntas KKM)';
+            else if (score >= 60) predicate = 'Cukup Alus, Tingkatkan Deui!';
+            document.getElementById('result-predicate').textContent = predicate;
+
+            const btnRetrySession = document.getElementById('btn-retry-session-wrong');
+            if (lastSessionWrongIds.length > 0) {
+                btnRetrySession.classList.remove('hidden');
+                document.getElementById('session-wrong-count').textContent = lastSessionWrongIds.length;
+            } else {
+                btnRetrySession.classList.add('hidden');
+            }
+
+            renderReviewList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderReviewList() {
+            const list = document.getElementById('result-review-list');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            list.innerHTML = currentQuiz.questions.map((q, idx) => {
+                const userOptIdx = currentQuiz.userAnswers[idx];
+                const isCorrect = userOptIdx !== undefined && q.shuffledOptions[userOptIdx].isCorrect;
+                const correctOpt = q.shuffledOptions.find(o => o.isCorrect);
+
+                return `
+                    <div class="bg-white rounded-2xl border ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 sm:p-6 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-500">Soal #${idx + 1} • ${q.topic}</span>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                ${isCorrect ? 'Benar' : (userOptIdx === undefined ? 'Tidak Dijawab' : 'Salah')}
+                            </span>
+                        </div>
+
+                        ${q.passage ? `<div class="p-3 rounded-xl bg-slate-50 text-xs text-slate-600 italic">${q.passage.replace(/\n/g, '<br>')}</div>` : ''}
+                        <p class="font-bold text-sm sm:text-base text-slate-900">${q.question}</p>
+
+                        <div class="space-y-1.5 text-xs sm:text-sm">
+                            ${q.shuffledOptions.map((opt, oIdx) => {
+                                let style = 'bg-slate-50 border-slate-200 text-slate-600';
+                                let badge = '';
+                                if (opt.isCorrect) {
+                                    style = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+                                    badge = '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci Jawaban</span>';
+                                } else if (oIdx === userOptIdx && !opt.isCorrect) {
+                                    style = 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+                                    badge = '<span class="ml-auto text-[11px] font-bold text-rose-700">Jawabanmu</span>';
+                                }
+                                return `
+                                    <div class="p-2.5 rounded-xl border ${style} flex items-center gap-2">
+                                        <span class="font-bold">${letters[oIdx]}.</span>
+                                        <span>${opt.text}</span>
+                                        ${badge}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-sunda-50/70 border border-sunda-200 text-xs sm:text-sm text-slate-800">
+                            <strong class="text-sunda-800 block mb-0.5">Pembahasan:</strong>
+                            ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function retrySessionWrongQuestions() {
+            if (lastSessionWrongIds.length === 0) return;
+            const retryPool = BANK_SOAL.filter(q => lastSessionWrongIds.includes(q.id));
+            currentQuiz = {
+                isRetryMode: true,
+                questions: prepareShuffledQuestions(retryPool),
+                userAnswers: {},
+                currentIndex: 0
+            };
+            launchQuizScreen();
+        }
+
+        function resetQuizToSetup() {
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-setup-screen').classList.remove('hidden');
+            updateSetupRetryBox();
+        }
+
+        // ==================== MODAL RESET PROGRES ====================
+        function confirmResetProgress() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function executeResetProgress() {
+            appState = {
+                completedChapters: [],
+                quizAttempts: 0,
+                bestScore: null,
+                lastScore: null,
+                wrongQuestionIds: [],
+                activeChapterId: 'bab-1'
+            };
+            saveProgress();
+            renderMateriSection();
+            updateSetupRetryBox();
+            closeResetModal();
+            showToast('Semua progres belajar telah direset.');
+        }
+
+        // ==================== INISIALISASI APLIKASI ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            renderMateriSection();
+            renderContohSoal();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
